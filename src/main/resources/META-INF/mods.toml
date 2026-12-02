@@ -1,0 +1,27 @@
+modLoader="javafml"
+loaderVersion="[47,)"
+license="All Rights Reserved"
+issueTrackerURL="https://github.com/Yahiito/LaPapeterie-EssentialsX/issues"
+
+[[mods]]
+modId="lapapeterie_essentials"
+version="${mod_version}"
+displayName="La Papeterie - EssentialsX"
+authors="Yahiito"
+# Mod 100 % serveur : les clients n'ont pas besoin de l'installer.
+displayTest="IGNORE_ALL_VERSION"
+description='''Les commandes essentielles d'EssentialsX pour Forge : téléportation, homes, warps, tpa, outils joueurs/admin, messages privés, mails, modération, prison, vanish... avec un système de rôles et de permissions : aucune commande n'est accessible sans permission.'''
+
+[[dependencies.lapapeterie_essentials]]
+modId="forge"
+mandatory=true
+versionRange="[47,)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.lapapeterie_essentials]]
+modId="minecraft"
+mandatory=true
+versionRange="[1.20.1,1.21)"
+ordering="NONE"
+side="BOTH"
