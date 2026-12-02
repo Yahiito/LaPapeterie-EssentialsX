@@ -33,6 +33,10 @@ public final class Cmd {
     static final Set<String> VANILLA = new HashSet<>();
     /** Noms (et alias) enregistrés par ce mod. */
     static final Set<String> REGISTERED = new HashSet<>();
+    /** Nom ou alias de commande → permission (ex. gmc → essentials.gamemode). */
+    static final Map<String, String> COMMAND_PERMS = new HashMap<>();
+    /** Noms principaux des commandes du mod. */
+    static final Set<String> PRIMARY = new TreeSet<>();
 
     private Cmd() {}
 
@@ -58,7 +62,48 @@ public final class Cmd {
             body.accept(b);
             d.register(b);
             REGISTERED.add(n);
+            COMMAND_PERMS.put(n, perm);
         }
+        PRIMARY.add(name);
+    }
+
+    // ---------------------------------------------------------------- noms de commande ↔ permissions
+
+    /**
+     * « fly » → essentials.fly, « gmc » → essentials.gamemode, « give » → minecraft.command.give.
+     * Une permission complète (avec un point, ou « * ») est gardée telle quelle. « -fly » → -essentials.fly.
+     * @return null si la commande est inconnue.
+     */
+    public static String resolvePermission(String input) {
+        String s = input.trim().toLowerCase(Locale.ROOT);
+        if (s.startsWith("/")) s = s.substring(1);
+        boolean negative = s.startsWith("-");
+        if (negative) s = s.substring(1);
+        if (s.startsWith("/")) s = s.substring(1);
+        String node;
+        if (s.isEmpty() || s.contains(" ")) return null;
+        if (s.contains(".") || s.equals("*")) node = s;
+        else if (COMMAND_PERMS.containsKey(s)) node = COMMAND_PERMS.get(s);
+        else if (VANILLA.contains(s)) node = "minecraft.command." + s;
+        else return null;
+        return negative ? "-" + node : node;
+    }
+
+    /** Suggestions pour « permission add » : commandes du mod, puis commandes vanilla. */
+    public static List<String> commandSuggestions() {
+        List<String> out = new ArrayList<>(PRIMARY);
+        VANILLA.stream().filter(v -> !REGISTERED.contains(v)).sorted().forEach(out::add);
+        return out;
+    }
+
+    /** essentials.fly → fly ; minecraft.command.give → give ; le reste est inchangé. */
+    public static String shortName(String node) {
+        boolean negative = node.startsWith("-");
+        String n = negative ? node.substring(1) : node;
+        String out = n;
+        if (n.startsWith("essentials.") && n.indexOf('.', 11) < 0 && PRIMARY.contains(n.substring(11))) out = n.substring(11);
+        else if (n.startsWith("minecraft.command.") && n.indexOf('.', 18) < 0) out = n.substring(18);
+        return negative ? "-" + out : out;
     }
 
     /** Commande « essentials.&lt;nom&gt; » */

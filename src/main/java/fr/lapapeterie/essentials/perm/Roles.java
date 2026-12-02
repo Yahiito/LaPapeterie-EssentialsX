@@ -263,6 +263,7 @@ public final class Roles {
                 "Rôles de La Papeterie - EssentialsX. Modifiable à la main puis « /essentials reload », ou avec /role.",
                 "Le rôle « default » s'applique à TOUS les joueurs : il est vide, donc par défaut aucune commande n'est accessible.",
                 "Les autres rôles ne s'appliquent qu'aux joueurs à qui on les donne : /role give <joueur> <role> (ou depuis la console).",
+                "En jeu : /role add <role> crée un rôle, /role <role> permission add <commande> (ex. fly, tpa, give) ajoute une permission.",
                 "Permissions : essentials.<commande> (ex. essentials.home), essentials.<commande>.others pour viser un autre joueur.",
                 "Commandes vanilla : minecraft.command.<nom> (ex. minecraft.command.give).",
                 "Jokers : « * » = tout, « essentials.* » = tout le mod. Négation : « -essentials.fly » retire la permission.",

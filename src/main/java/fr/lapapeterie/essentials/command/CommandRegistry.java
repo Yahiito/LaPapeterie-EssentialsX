@@ -20,6 +20,8 @@ public class CommandRegistry {
     public void snapshotVanilla(RegisterCommandsEvent event) {
         Cmd.VANILLA.clear();
         Cmd.REGISTERED.clear();
+        Cmd.COMMAND_PERMS.clear();
+        Cmd.PRIMARY.clear();
         for (CommandNode<CommandSourceStack> node : event.getDispatcher().getRoot().getChildren()) {
             Cmd.VANILLA.add(node.getName());
         }

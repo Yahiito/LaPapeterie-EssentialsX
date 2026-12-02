@@ -64,7 +64,7 @@ Expulsion, **bannissement définitif ou temporaire** (liste de bannis vanilla), 
    ```
 2. Donnez le rôle de base à vos joueurs : `/role give <joueur> joueur`.
 3. Placez le spawn (`/setspawn`), quelques warps (`/setwarp boutique`) et une prison (`/setjail prison`).
-4. Adaptez les rôles : `/role addperm joueur essentials.rtp`, `/role create builder`...
+4. Adaptez les rôles : `/role add builder` pour créer un rôle, `/role builder permission add fly` pour lui donner `/fly`...
 
 > 💡 Pour qu'un rôle soit donné **à tout le monde automatiquement**, ajoutez ses permissions au rôle `default` (ou faites hériter `default` d'un autre rôle). Il est vide par défaut.
 
@@ -207,19 +207,27 @@ Durées : `30s`, `10m`, `2h`, `1d` (ou `1j`), `1w`, `1mo`, `1a`, combinables : `
 | Commande | Effet |
 |---|---|
 | `/role list` | Liste des rôles. |
-| `/role info <role>` | Détail d'un rôle. |
-| `/role create <role>` / `/role delete <role>` | Crée / supprime un rôle. |
-| `/role addperm <role> <permission>` / `/role removeperm <role> <permission>` | Ajoute / retire une permission. |
-| `/role prefix <role> <texte\|off>` / `/role suffix <role> <texte\|off>` | Préfixe / suffixe (couleurs `&`). |
-| `/role priority <role> <nombre>` | Priorité d'affichage. |
-| `/role parent add\|remove <role> <parent>` | Héritage. |
-| `/role give <joueur> <role>` / `/role take <joueur> <role>` | Donne / retire un rôle (même hors ligne). |
+| `/role add <role>` | Crée un rôle (vide). |
+| `/role <role>` | Détail d'un rôle (priorité, préfixe, héritage, permissions). |
+| `/role <role> permission add <commande>` | Donne une commande au rôle : `/role vip permission add fly`. |
+| `/role <role> permission remove <commande>` | Retire une commande au rôle. |
+| `/role <role> permission list` | Permissions du rôle. |
+| `/role <role> delete` | Supprime le rôle. |
+| `/role <role> prefix <texte\|off>` / `/role <role> suffix <texte\|off>` | Préfixe / suffixe (couleurs `&`). |
+| `/role <role> priority <nombre>` | Priorité d'affichage. |
+| `/role <role> parent add\|remove <role>` | Héritage. |
+| `/role give <joueur> <role>` / `/role take <joueur> <role>` | Donne / retire un rôle à un joueur (même hors ligne). |
 | `/role player <joueur>` | Rôles d'un joueur. |
-| `/role check <joueur> <permission>` | Teste une permission. |
+| `/role check <joueur> <commande>` | Teste si un joueur a accès à une commande. |
 | `/essentials reload` | Recharge config, messages et rôles. *(alias `ess`)* |
 | `/essentials version` | Version du mod. |
 
-`/role` demande `essentials.role` (alias `roles`, `rank`), `/essentials` demande `essentials.essentials`.
+Pour `permission add/remove` et `check`, on peut donner :
+- **un nom de commande** (l'autocomplétion les propose tous) : `fly`, `tpa`, `home`… Les alias marchent aussi (`gmc` → `essentials.gamemode`), ainsi que les commandes vanilla (`give` → `minecraft.command.give`) ;
+- **une permission complète** pour les cas spéciaux : `essentials.sethome.max.5`, `essentials.heal.others`, `essentials.*`, `*` ;
+- **une négation** avec `-` : `-fly` retire `/fly` même si un autre rôle le donne.
+
+`/role` demande `essentials.role` (alias `roles`, `rank`), `/essentials` demande `essentials.essentials`. Les noms `list`, `add`, `give`, `take`, `player` et `check` ne peuvent pas être utilisés comme nom de rôle.
 
 ## ⚙️ Configuration
 

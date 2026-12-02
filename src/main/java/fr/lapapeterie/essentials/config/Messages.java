@@ -239,7 +239,8 @@ public final class Messages {
         def("role_info_entete", "&6--- Rôle {0} ---");
         def("role_info_detail", "&6Priorité : &f{0}&6 | Préfixe : &f{1}&6 | Suffixe : &f{2}&6 | Hérite de : &f{3}");
         def("role_info_perms", "&6Permissions : &f{0}");
-        def("permission_invalide", "&cPermission invalide.");
+        def("permission_inconnue", "&cCommande inconnue : &f{0}&c. Donnez un nom de commande (ex. fly, tpa, give) ou une permission complète (ex. essentials.sethome.max.5).");
+        def("role_nom_invalide", "&cNom de rôle invalide (minuscules, chiffres, _ et -, 32 caractères max ; list, add, give, take, player et check sont réservés).");
         def("role_perm_deja", "&cLe rôle &f{0}&c a déjà &f{1}&c.");
         def("role_perm_absente", "&cLe rôle &f{0}&c n'a pas &f{1}&c.");
         def("role_perm_ajoutee", "&6Permission &f{0}&6 ajoutée au rôle &f{1}&6.");
