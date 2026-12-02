@@ -4,6 +4,11 @@ import com.mojang.logging.LogUtils;
 import fr.lapapeterie.essentials.command.CommandRegistry;
 import fr.lapapeterie.essentials.config.EssConfig;
 import fr.lapapeterie.essentials.event.ServerEvents;
+import fr.lapapeterie.essentials.perm.Perms;
+import net.minecraft.server.MinecraftServer;
+import net.minecraftforge.fml.event.config.ModConfigEvent;
+import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
+import net.minecraftforge.server.ServerLifecycleHooks;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.fml.ModLoadingContext;
 import net.minecraftforge.fml.common.Mod;
@@ -31,6 +36,12 @@ public class LaPapeterieEssentials {
             LOGGER.error("Impossible de créer le dossier de configuration", e);
         }
         ModLoadingContext.get().registerConfig(ModConfig.Type.COMMON, EssConfig.SPEC, MODID + "/config.toml");
+        // config.toml modifié pendant que le serveur tourne : on renvoie les commandes autorisées aux joueurs.
+        FMLJavaModLoadingContext.get().getModEventBus().addListener((ModConfigEvent.Reloading event) -> {
+            if (event.getConfig().getSpec() != EssConfig.SPEC) return;
+            MinecraftServer server = ServerLifecycleHooks.getCurrentServer();
+            if (server != null) server.execute(() -> Perms.refreshAll(server));
+        });
         MinecraftForge.EVENT_BUS.register(new ServerEvents());
         MinecraftForge.EVENT_BUS.register(new CommandRegistry());
     }

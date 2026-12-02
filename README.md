@@ -32,7 +32,7 @@
 ### 🔒 Tout passe par les rôles
 - **Chaque commande demande une permission** (`essentials.home`, `essentials.fly`...).
 - Un joueur **sans la permission ne voit pas la commande** : elle n'est pas proposée dans l'autocomplétion et le jeu répond le message officiel *« Unknown or incomplete command »*, comme si elle n'existait pas.
-- Les permissions sont données **uniquement par des rôles**. Par défaut, un joueur n'a **aucun rôle**, donc **aucune commande**.
+- Les permissions sont données **uniquement par des rôles**. Par défaut, un joueur n'a **aucun rôle**, donc **aucune commande**. Seuls les **opérateurs** (`/op`, ou l'hôte en solo avec les cheats) ont tout d'office (désactivable).
 - Les **commandes vanilla** (`/give`, `/time`, `/help`, `/me`...) peuvent aussi être soumises aux rôles (`minecraft.command.give`...), activé par défaut.
 - Rôles avec **héritage**, **priorité**, **préfixe / suffixe** colorés (chat et Tab), jokers `*` / `essentials.*` et **négations** `-essentials.fly`.
 - Tout se gère en jeu avec `/role` ou dans `roles.json`, **sans redémarrage**.
@@ -58,10 +58,7 @@ Expulsion, **bannissement définitif ou temporaire** (liste de bannis vanilla), 
 
 ## 🎮 Prise en main
 
-1. Depuis la **console du serveur**, donnez-vous le rôle administrateur :
-   ```
-   role give <votre_pseudo> admin
-   ```
+1. Mettez-vous **opérateur** (`op <votre_pseudo>` dans la console) : un opérateur a accès à toutes les commandes du mod. En solo, l'hôte a tout dès que les cheats sont activés.
 2. Donnez le rôle de base à vos joueurs : `/role give <joueur> joueur`.
 3. Placez le spawn (`/setspawn`), quelques warps (`/setwarp boutique`) et une prison (`/setjail prison`).
 4. Adaptez les rôles : `/role add builder` pour créer un rôle, `/role builder permission add fly` pour lui donner `/fly`...
@@ -243,7 +240,7 @@ Principaux réglages de `config.toml` :
 
 | Section | Option | Défaut | Effet |
 |---|---|---|---|
-| `permissions` | `operateurs_toutes_permissions` | `false` | Les opérateurs niveau 4 ont tout sans rôle. |
+| `permissions` | `operateurs_toutes_permissions` | `true` | Les opérateurs (niveau 4) ont tout sans rôle. `false` = même les opérateurs passent par les rôles. |
 | | `controler_commandes_vanilla` | `true` | Commandes vanilla soumises à `minecraft.command.<nom>`. |
 | | `commandes_desactivees` | `[]` | Commandes du mod à ne pas charger (la version vanilla est alors gardée). |
 | `teleportation` | `delai` / `temps_recharge` | `0` / `0` | En secondes. |

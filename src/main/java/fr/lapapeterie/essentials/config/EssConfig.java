@@ -56,10 +56,11 @@ public final class EssConfig {
                 "Les permissions sont données UNIQUEMENT par les rôles (fichier roles.json, ou la commande /role).",
                 "Par défaut, un joueur n'a aucun rôle : il n'a donc accès à aucune commande du mod.",
                 "Une commande sans permission n'est pas proposée au joueur et répond « Unknown or incomplete command ».",
-                "Pour commencer, depuis la console du serveur : role give <pseudo> admin")
+                "Exception : les opérateurs (/op, ou l'hôte en solo avec les cheats) ont tout, voir ci-dessous.")
                 .push("permissions");
-        OPS_ALL_PERMISSIONS = b.comment("Si true, les opérateurs de niveau 4 ont toutes les permissions sans rôle.")
-                .define("operateurs_toutes_permissions", false);
+        OPS_ALL_PERMISSIONS = b.comment("Si true, les opérateurs (niveau 4 : /op, ou l'hôte d'une partie solo avec les cheats)",
+                        "ont toutes les permissions, sans avoir besoin de rôle. Mettre false pour que même les opérateurs passent par les rôles.")
+                .define("operateurs_toutes_permissions", true);
         VANILLA_PERMISSIONS = b.comment("Si true, les commandes vanilla (/give, /time, /help, /me...) demandent aussi une permission",
                         "de la forme minecraft.command.<nom> (ex. minecraft.command.give) pour les joueurs.",
                         "La console garde tous ses droits. Nécessite un redémarrage.")
