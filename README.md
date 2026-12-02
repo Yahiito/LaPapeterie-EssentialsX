@@ -25,6 +25,7 @@
 - [Fonctionnement technique](#-fonctionnement-technique)
 - [Compiler le mod](#%EF%B8%8F-compiler-le-mod)
 - [Mods de la suite « La Papeterie »](#-mods-de-la-suite--la-papeterie-)
+- [Crédits](#-crédits)
 
 ## ✨ Fonctionnalités
 
@@ -262,7 +263,7 @@ Principaux réglages de `config.toml` :
 - Données par monde dans `<monde>/lapapeterie_essentials/` : `joueurs/<uuid>.json` (homes, surnom, mails, mute, prison...), `warps.json`, `prisons.json`, `spawn.json`, `roles_joueurs.json`.
 - Les bannissements utilisent la **liste de bannis vanilla** (`banned-players.json`), avec date d'expiration pour `/tempban`.
 - Le vanish est géré côté serveur : retrait de la liste Tab et de l'entité chez les joueurs qui n'ont pas `essentials.vanish.see`.
-- Inspiré d'[EssentialsX](https://github.com/EssentialsX/Essentials) (plugin Bukkit/Spigot) ; code entièrement réécrit pour Forge, sans lien avec l'équipe EssentialsX.
+- Inspiré d'[EssentialsX](https://github.com/EssentialsX/Essentials) (plugin Bukkit/Spigot) ; code entièrement réécrit pour Forge. Voir les [crédits](#-crédits).
 
 ## 🛠️ Compiler le mod
 
@@ -291,6 +292,18 @@ Prérequis : un JDK 17 ou plus récent (Gradle télécharge automatiquement un J
 | [La Papeterie - FlenixRoads](https://github.com/Bready214/LaPapeterie-FlenixRoads) | Bready | Portage 1.20.1 de FlenixRoads : routes à hauteur variable, peintures au sol, trottoirs. |
 | [La Papeterie - EarthHudFix](https://github.com/Bready214/LaPapeterie-EarthHudFix) | Bready | Masque les lignes de debug d'Earth Platform quand l'écran F3 est fermé. |
 
+## 🙏 Crédits
+
+Ce mod est une adaptation pour Forge du célèbre plugin **[EssentialsX](https://essentialsx.net)** (Bukkit / Spigot / Paper).
+Toutes les idées de commandes, leurs noms, leurs alias et leur fonctionnement viennent de leur travail :
+
+- **[L'équipe EssentialsX et ses contributeurs](https://github.com/EssentialsX/Essentials/graphs/contributors)**, qui maintiennent [EssentialsX](https://github.com/EssentialsX/Essentials) (licence GPL-3.0) ;
+- les **auteurs du plugin Essentials d'origine**, dont EssentialsX est la suite.
+
+Merci à eux ! 💛
+
+*La Papeterie - EssentialsX n'est ni affilié à l'équipe EssentialsX ni soutenu par elle. Le code a été entièrement réécrit pour Forge, sans réutiliser celui du plugin. Pour un problème avec ce mod, ouvrez une issue [ici](https://github.com/Yahiito/LaPapeterie-EssentialsX/issues), pas chez EssentialsX.*
+
 ## 📄 Licence
 
-© Yahiito — Tous droits réservés.
+© Yahiito — Tous droits réservés (code de ce mod). EssentialsX appartient à ses auteurs respectifs.

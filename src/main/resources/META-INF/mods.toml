@@ -8,6 +8,7 @@ modId="lapapeterie_essentials"
 version="${mod_version}"
 displayName="La Papeterie - EssentialsX"
 authors="Yahiito"
+credits="Adapté du plugin EssentialsX (https://essentialsx.net) : merci à l'équipe EssentialsX, à ses contributeurs et aux auteurs du plugin Essentials d'origine. Mod non affilié à EssentialsX."
 # Mod 100 % serveur : les clients n'ont pas besoin de l'installer.
 displayTest="IGNORE_ALL_VERSION"
 description='''Les commandes essentielles d'EssentialsX pour Forge : téléportation, homes, warps, tpa, outils joueurs/admin, messages privés, mails, modération, prison, vanish... avec un système de rôles et de permissions : aucune commande n'est accessible sans permission.'''

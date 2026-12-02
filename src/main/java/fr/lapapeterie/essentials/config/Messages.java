@@ -40,6 +40,7 @@ public final class Messages {
         def("exempte", "&c{0}&c ne peut pas être visé par cette commande.");
         def("permanent", "définitif");
         def("version", "&6La Papeterie - EssentialsX &fv{0}");
+        def("credits", "&7Adapté du plugin EssentialsX (essentialsx.net) : merci à l'équipe EssentialsX et à ses contributeurs.");
         def("reload_ok", "&aConfiguration, messages et rôles rechargés.");
         def("bouton_accepter", "Accepter");
         def("bouton_refuser", "Refuser");

@@ -212,6 +212,7 @@ public final class RoleCommands {
         String v = ModList.get().getModContainerById(LaPapeterieEssentials.MODID)
                 .map(c -> c.getModInfo().getVersion().toString()).orElse("?");
         Messages.send(s, "version", v);
+        Messages.send(s, "credits");
         return 1;
     }
 }
