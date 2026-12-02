@@ -37,7 +37,10 @@ public class CommandRegistry {
         RoleCommands.register(d);
     }
 
-    /** Après tout le monde : les commandes vanilla restantes demandent minecraft.command.&lt;nom&gt;. */
+    /**
+     * Après tout le monde : les commandes vanilla gardent leurs droits d'origine (les non-op gardent /help, /me,
+     * /trigger...) et un rôle peut en plus en ouvrir une avec minecraft.command.&lt;nom&gt; (ex. /give).
+     */
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public void protectVanilla(RegisterCommandsEvent event) {
         if (!EssConfig.VANILLA_PERMISSIONS.get()) return;
@@ -47,7 +50,7 @@ public class CommandRegistry {
             if (node == null) continue;
             Predicate<CommandSourceStack> original = node.getRequirement();
             String perm = "minecraft.command." + name;
-            Cmd.setRequirement(node, s -> s.getEntity() instanceof ServerPlayer p ? Perms.has(p, perm) : original.test(s));
+            Cmd.setRequirement(node, s -> original.test(s) || (s.getEntity() instanceof ServerPlayer p && Perms.has(p, perm)));
         }
     }
 }

@@ -265,7 +265,7 @@ public final class Roles {
                 "Les autres rôles ne s'appliquent qu'aux joueurs à qui on les donne : /role give <joueur> <role> (ou depuis la console).",
                 "En jeu : /role add <role> crée un rôle, /role <role> permission add <commande> (ex. fly, tpa, give) ajoute une permission.",
                 "Permissions : essentials.<commande> (ex. essentials.home), essentials.<commande>.others pour viser un autre joueur.",
-                "Commandes vanilla : minecraft.command.<nom> (ex. minecraft.command.give).",
+                "Commandes vanilla : les non-op gardent celles de Minecraft par défaut (/help, /me, /msg, /list...). minecraft.command.<nom> en ouvre une autre (ex. minecraft.command.give).",
                 "Jokers : « * » = tout, « essentials.* » = tout le mod. Négation : « -essentials.fly » retire la permission.",
                 "heritage : le rôle reçoit aussi les permissions des rôles listés. priorite : le préfixe du rôle le plus prioritaire est affiché.",
                 "Couleurs des préfixes avec & (ex. &c[Admin] ).");
@@ -288,9 +288,7 @@ public final class Roles {
                 "essentials.tpacancel", "essentials.tptoggle",
                 "essentials.msg", "essentials.r", "essentials.mail", "essentials.ignore", "essentials.afk",
                 "essentials.motd", "essentials.rules", "essentials.helpop", "essentials.list", "essentials.seen",
-                "essentials.suicide", "essentials.realname",
-                "minecraft.command.help", "minecraft.command.me", "minecraft.command.trigger",
-                "minecraft.command.teammsg"));
+                "essentials.suicide", "essentials.realname"));
         f.roles.put("joueur", joueur);
 
         Role vip = new Role();

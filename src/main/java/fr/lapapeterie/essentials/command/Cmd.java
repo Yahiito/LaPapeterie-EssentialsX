@@ -57,8 +57,17 @@ public final class Cmd {
         names.add(name);
         names.addAll(Arrays.asList(aliases));
         for (String n : names) {
-            if (VANILLA.contains(n)) removeRoot(d, n);
-            LiteralArgumentBuilder<CommandSourceStack> b = Commands.literal(n).requires(s -> Perms.has(s, perm));
+            // Commande vanilla remplacée : ceux qui y avaient droit en vanilla (ex. /msg et /list pour tout le monde)
+            // la gardent ; la permission du mod l'ouvre en plus aux autres.
+            Predicate<CommandSourceStack> vanilla = s -> false;
+            if (VANILLA.contains(n)) {
+                CommandNode<CommandSourceStack> old = d.getRoot().getChild(n);
+                if (old != null) vanilla = old.getRequirement();
+                removeRoot(d, n);
+            }
+            Predicate<CommandSourceStack> vanillaReq = vanilla;
+            LiteralArgumentBuilder<CommandSourceStack> b = Commands.literal(n)
+                    .requires(s -> Perms.has(s, perm) || vanillaReq.test(s));
             body.accept(b);
             d.register(b);
             REGISTERED.add(n);

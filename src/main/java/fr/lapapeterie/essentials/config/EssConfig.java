@@ -61,9 +61,9 @@ public final class EssConfig {
         OPS_ALL_PERMISSIONS = b.comment("Si true, les opérateurs (niveau 4 : /op, ou l'hôte d'une partie solo avec les cheats)",
                         "ont toutes les permissions, sans avoir besoin de rôle. Mettre false pour que même les opérateurs passent par les rôles.")
                 .define("operateurs_toutes_permissions", true);
-        VANILLA_PERMISSIONS = b.comment("Si true, les commandes vanilla (/give, /time, /help, /me...) demandent aussi une permission",
-                        "de la forme minecraft.command.<nom> (ex. minecraft.command.give) pour les joueurs.",
-                        "La console garde tous ses droits. Nécessite un redémarrage.")
+        VANILLA_PERMISSIONS = b.comment("Les commandes vanilla gardent toujours leurs droits d'origine : les non-op gardent /help, /me, /msg, /list...",
+                        "et les opérateurs gardent /give, /time... Si true, un rôle peut EN PLUS ouvrir une commande vanilla",
+                        "à un joueur non-op avec minecraft.command.<nom> (ex. minecraft.command.give). Nécessite un redémarrage.")
                 .define("controler_commandes_vanilla", true);
         DISABLED_COMMANDS = b.comment("Commandes du mod à ne pas enregistrer (nom principal, ex. \"rtp\", \"nick\").",
                         "Si une commande remplace une commande vanilla (tp, gamemode, msg, kick, ban, list), la version vanilla est conservée. Nécessite un redémarrage.")

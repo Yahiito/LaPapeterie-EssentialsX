@@ -2,7 +2,7 @@
 
 # 🛡️ La Papeterie - EssentialsX
 
-**Les commandes essentielles d'EssentialsX, réécrites pour Forge : téléportation, homes, warps, outils d'admin, messages privés, modération... et un vrai système de rôles : aucune commande n'est accessible sans permission.**
+**Les commandes essentielles d'EssentialsX, réécrites pour Forge : téléportation, homes, warps, outils d'admin, messages privés, modération... et un vrai système de rôles : aucune commande du mod n'est accessible sans permission.**
 
 ![Minecraft](https://img.shields.io/badge/Minecraft-1.20.1-62B47A)
 ![Forge](https://img.shields.io/badge/Forge-47.x-E04E14)
@@ -33,7 +33,7 @@
 - **Chaque commande demande une permission** (`essentials.home`, `essentials.fly`...).
 - Un joueur **sans la permission ne voit pas la commande** : elle n'est pas proposée dans l'autocomplétion et le jeu répond le message officiel *« Unknown or incomplete command »*, comme si elle n'existait pas.
 - Les permissions sont données **uniquement par des rôles**. Par défaut, un joueur n'a **aucun rôle**, donc **aucune commande**. Seuls les **opérateurs** (`/op`, ou l'hôte en solo avec les cheats) ont tout d'office (désactivable).
-- Les **commandes vanilla** (`/give`, `/time`, `/help`, `/me`...) peuvent aussi être soumises aux rôles (`minecraft.command.give`...), activé par défaut.
+- Les **commandes vanilla par défaut** (`/help`, `/me`, `/msg`, `/list`, `/trigger`...) restent accessibles à tous les joueurs, comme dans Minecraft de base. Un rôle peut en plus ouvrir une commande vanilla réservée aux op (`minecraft.command.give`...).
 - Rôles avec **héritage**, **priorité**, **préfixe / suffixe** colorés (chat et Tab), jokers `*` / `essentials.*` et **négations** `-essentials.fly`.
 - Tout se gère en jeu avec `/role` ou dans `roles.json`, **sans redémarrage**.
 
@@ -72,7 +72,7 @@ Les rôles sont définis dans `config/lapapeterie_essentials/roles.json`. Quatre
 | Rôle | Priorité | Préfixe | Contenu |
 |---|---|---|---|
 | `default` | 0 | — | Vide : s'applique à **tous** les joueurs. |
-| `joueur` | 10 | — | Homes (3), spawn, warps, `/back`, `/tpa`, messages, mails, AFK, `/ignore`, MOTD, règlement, `/list`, `/seen`, `/help`, `/me`. |
+| `joueur` | 10 | — | Homes (3), spawn, warps, `/back`, `/tpa`, messages, mails, AFK, `/ignore`, MOTD, règlement, `/list`, `/seen`. |
 | `vip` | 20 | `[VIP]` | `joueur` + 10 homes, `/hat`, `/workbench`, `/enderchest`, `/nick`, couleurs dans le chat, `/rtp`, `/top`. |
 | `moderateur` | 50 | `[Modo]` | `vip` + kick, mute, ban, tempban, prison, freeze, vanish, invsee, `/tp`, SocialSpy, notifications de modération. |
 | `admin` | 100 | `[Admin]` | `*` (tout). |
@@ -80,7 +80,7 @@ Les rôles sont définis dans `config/lapapeterie_essentials/roles.json`. Quatre
 ### Règles
 - **Nom des permissions** : `essentials.<commande>` (nom principal de la commande, pas l'alias). Ex. `/gmc` → `essentials.gamemode`, `/ec` → `essentials.enderchest`.
 - Viser un **autre joueur** : `essentials.<commande>.others` (ex. `essentials.heal.others`).
-- **Commandes vanilla** : `minecraft.command.<nom>` (ex. `minecraft.command.give`).
+- **Commandes vanilla** : les non-op gardent celles de Minecraft par défaut ; `minecraft.command.<nom>` en ouvre une autre (ex. `minecraft.command.give`).
 - **Jokers** : `*` donne tout, `essentials.*` toutes les commandes du mod, `essentials.home.*` le home et ses sous-permissions.
 - **Négation** : `-essentials.fly` retire la permission même si un autre rôle la donne.
 - **Héritage** : un rôle reçoit les permissions des rôles listés dans `heritage`.
@@ -241,7 +241,7 @@ Principaux réglages de `config.toml` :
 | Section | Option | Défaut | Effet |
 |---|---|---|---|
 | `permissions` | `operateurs_toutes_permissions` | `true` | Les opérateurs (niveau 4) ont tout sans rôle. `false` = même les opérateurs passent par les rôles. |
-| | `controler_commandes_vanilla` | `true` | Commandes vanilla soumises à `minecraft.command.<nom>`. |
+| | `controler_commandes_vanilla` | `true` | Permet d'ouvrir des commandes vanilla d'op aux non-op avec `minecraft.command.<nom>`. Les commandes vanilla par défaut restent accessibles à tous. |
 | | `commandes_desactivees` | `[]` | Commandes du mod à ne pas charger (la version vanilla est alors gardée). |
 | `teleportation` | `delai` / `temps_recharge` | `0` / `0` | En secondes. |
 | | `annuler_si_mouvement` | `true` | Annule la téléportation si le joueur bouge. |
@@ -264,7 +264,7 @@ Principaux réglages de `config.toml` :
 
 - **Mod serveur uniquement** : aucun objet, bloc ni paquet réseau personnalisé ; les clients vanilla ou moddés se connectent sans l'installer.
 - Les commandes sans permission sont **retirées de l'arbre de commandes envoyé au client** (Brigadier `requires`) : c'est le client qui affiche « Unknown or incomplete command ». L'arbre est renvoyé immédiatement quand les rôles d'un joueur changent.
-- Les commandes vanilla remplacées (`tp`, `gamemode`, `msg`/`tell`/`w`, `kick`, `ban`, `pardon`, `list`) sont retirées puis réenregistrées ; les autres reçoivent une condition `minecraft.command.<nom>` pour les joueurs (la console garde ses droits).
+- Les commandes vanilla remplacées (`tp`, `gamemode`, `msg`/`tell`/`w`, `kick`, `ban`, `pardon`, `list`) sont retirées puis réenregistrées, en gardant leurs droits vanilla (tout le monde garde `/msg`, `/tell`, `/w` et `/list`) ; les autres commandes vanilla peuvent en plus être ouvertes par `minecraft.command.<nom>` (la console garde ses droits).
 - Données par monde dans `<monde>/lapapeterie_essentials/` : `joueurs/<uuid>.json` (homes, surnom, mails, mute, prison...), `warps.json`, `prisons.json`, `spawn.json`, `roles_joueurs.json`.
 - Les bannissements utilisent la **liste de bannis vanilla** (`banned-players.json`), avec date d'expiration pour `/tempban`.
 - Le vanish est géré côté serveur : retrait de la liste Tab et de l'entité chez les joueurs qui n'ont pas `essentials.vanish.see`.
