@@ -20,12 +20,11 @@
 - [Installation](#-installation)
 - [Prise en main](#-prise-en-main)
 - [Rôles et permissions](#-rôles-et-permissions)
-- [Commandes](#-commandes)
-- [Configuration](#%EF%B8%8F-configuration)
+- [Commandes et configuration](#-commandes-et-configuration)
 - [Fonctionnement technique](#-fonctionnement-technique)
-- [Compiler le mod](#%EF%B8%8F-compiler-le-mod)
-- [Mods de la suite « La Papeterie »](#-mods-de-la-suite--la-papeterie-)
-- [Crédits](#-crédits)
+- [Compiler depuis les sources](#-compiler-depuis-les-sources)
+- [La suite La Papeterie](#-la-suite-la-papeterie)
+- [Crédits et licence](#-crédits-et-licence)
 
 ## ✨ Fonctionnalités
 
@@ -113,11 +112,13 @@ Les rôles sont définis dans `config/lapapeterie_essentials/roles.json`. Quatre
 | `essentials.afk.kickexempt` | Jamais expulsé pour inactivité. |
 | `essentials.kick.exempt`, `.ban.exempt`, `.mute.exempt`, `.jail.exempt`, `.freeze.exempt`, `.ignore.exempt` | Protège contre l'action correspondante. |
 
-## 💬 Commandes
+## 💬 Commandes et configuration
+
+### Commandes
 
 `<obligatoire>` `[facultatif]` — la permission est `essentials.<nom>` sauf mention contraire.
 
-### Téléportation
+#### Téléportation
 
 | Commande | Alias | Effet |
 |---|---|---|
@@ -140,7 +141,7 @@ Les rôles sont définis dans `config/lapapeterie_essentials/roles.json`. Quatre
 | `/rtp` | `tpr`, `randomtp`, `wild` | Téléportation aléatoire. |
 | `/top` | | Va au bloc le plus haut. |
 
-### Joueur / admin
+#### Joueur / admin
 
 | Commande | Alias | Effet |
 |---|---|---|
@@ -165,7 +166,7 @@ Les rôles sont définis dans `config/lapapeterie_essentials/roles.json`. Quatre
 | `/suicide` | | Se tuer. |
 | `/day` `/night` `/sun` `/storm` | `thunder` | Temps et météo. |
 
-### Chat
+#### Chat
 
 | Commande | Alias | Effet |
 |---|---|---|
@@ -180,7 +181,7 @@ Les rôles sont définis dans `config/lapapeterie_essentials/roles.json`. Quatre
 | `/motd` / `/rules` | `regles` | Message du jour / règlement. |
 | `/helpop <message>` | `ac`, `amsg` | Message à l'équipe. |
 
-### Modération
+#### Modération
 
 | Commande | Alias | Effet |
 |---|---|---|
@@ -199,7 +200,7 @@ Les rôles sont définis dans `config/lapapeterie_essentials/roles.json`. Quatre
 
 Durées : `30s`, `10m`, `2h`, `1d` (ou `1j`), `1w`, `1mo`, `1a`, combinables : `1d12h`.
 
-### Rôles et administration
+#### Rôles et administration
 
 | Commande | Effet |
 |---|---|
@@ -226,7 +227,7 @@ Pour `permission add/remove` et `check`, on peut donner :
 
 `/role` demande `essentials.role` (alias `roles`, `rank`), `/essentials` demande `essentials.essentials`. Les noms `list`, `add`, `give`, `take`, `player` et `check` ne peuvent pas être utilisés comme nom de rôle.
 
-## ⚙️ Configuration
+### Configuration
 
 Tout est dans `config/lapapeterie_essentials/` :
 
@@ -268,9 +269,9 @@ Principaux réglages de `config.toml` :
 - Données par monde dans `<monde>/lapapeterie_essentials/` : `joueurs/<uuid>.json` (homes, surnom, mails, mute, prison...), `warps.json`, `prisons.json`, `spawn.json`, `roles_joueurs.json`.
 - Les bannissements utilisent la **liste de bannis vanilla** (`banned-players.json`), avec date d'expiration pour `/tempban`.
 - Le vanish est géré côté serveur : retrait de la liste Tab et de l'entité chez les joueurs qui n'ont pas `essentials.vanish.see`.
-- Inspiré d'[EssentialsX](https://github.com/EssentialsX/Essentials) (plugin Bukkit/Spigot) ; code entièrement réécrit pour Forge. Voir les [crédits](#-crédits).
+- Inspiré d'[EssentialsX](https://github.com/EssentialsX/Essentials) (plugin Bukkit/Spigot) ; code entièrement réécrit pour Forge. Voir les [crédits](#-crédits-et-licence).
 
-## 🛠️ Compiler le mod
+## 🛠️ Compiler depuis les sources
 
 Prérequis : un JDK 17 ou plus récent (Gradle télécharge automatiquement un JDK 17 si besoin).
 
@@ -279,7 +280,7 @@ Prérequis : un JDK 17 ou plus récent (Gradle télécharge automatiquement un J
 ./gradlew runServer   # lancer un serveur de test
 ```
 
-## 🧩 Mods de la suite « La Papeterie »
+## 🧩 La suite La Papeterie
 
 La Papeterie est une suite de mods développée par **Bready**, en collaboration avec **Yahiito**. Les projets restent indépendants : leurs dépendances sont indiquées dans chaque dépôt.
 
@@ -301,7 +302,7 @@ La Papeterie est une suite de mods développée par **Bready**, en collaboration
 | [La Papeterie - Véhicules](https://github.com/Yahiito/LaPapeterie-Vehicules) | Yahiito | Addon Immersive Vehicles : stations-service, radars, avis de contravention, cartes grises. |
 | [La Papeterie - WorldGuard](https://github.com/Yahiito/LaPapeterie-WorldGuard) | Yahiito | Régions protégées avec flags, membres et règles pour chaque mod installé. |
 
-## 🙏 Crédits
+## 📄 Crédits et licence
 
 Ce mod est une adaptation pour Forge du célèbre plugin **[EssentialsX](https://essentialsx.net)** (Bukkit / Spigot / Paper).
 Toutes les idées de commandes, leurs noms, leurs alias et leur fonctionnement viennent de leur travail :
@@ -313,6 +314,6 @@ Merci à eux ! 💛
 
 *La Papeterie - EssentialsX n'est ni affilié à l'équipe EssentialsX ni soutenu par elle. Le code a été entièrement réécrit pour Forge, sans réutiliser celui du plugin. Pour un problème avec ce mod, ouvrez une issue [ici](https://github.com/Yahiito/LaPapeterie-EssentialsX/issues), pas chez EssentialsX.*
 
-## 📄 Licence
+### Licence
 
 © Yahiito — Tous droits réservés (code de ce mod). EssentialsX appartient à ses auteurs respectifs.
