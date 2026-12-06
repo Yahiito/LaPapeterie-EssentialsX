@@ -1,0 +1,16 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "fr.lapapeterie.essentials.fabric.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "mixins": [
+    "CommandsMixin",
+    "PlayerMixin",
+    "ServerEntityMixin",
+    "ServerPlayerMixin",
+    "TeleportCommandMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

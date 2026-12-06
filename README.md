@@ -2,10 +2,11 @@
 
 # 🛡️ La Papeterie - EssentialsX
 
-**Les commandes essentielles d'EssentialsX, réécrites pour Forge : téléportation, homes, warps, outils d'admin, messages privés, modération... et un vrai système de rôles : aucune commande du mod n'est accessible sans permission.**
+**Les commandes essentielles d'EssentialsX, réécrites pour Forge et Fabric : téléportation, homes, warps, outils d'admin, messages privés, modération... et un vrai système de rôles : aucune commande du mod n'est accessible sans permission.**
 
 ![Minecraft](https://img.shields.io/badge/Minecraft-1.20.1-62B47A)
 ![Forge](https://img.shields.io/badge/Forge-47.x-E04E14)
+![Fabric](https://img.shields.io/badge/Fabric-0.15%2B-DBD0B4)
 ![Java](https://img.shields.io/badge/Java-17-007396)
 ![Langue](https://img.shields.io/badge/langue-fran%C3%A7ais-1F3E8C)
 ![Côté](https://img.shields.io/badge/c%C3%B4t%C3%A9-serveur-555555)
@@ -50,10 +51,18 @@ Expulsion (y compris `/kickall`), **bannissement définitif ou temporaire** (lis
 
 ## 📦 Installation
 
+**Forge**
+
 1. Installer **Minecraft Forge 1.20.1** (47.x).
-2. Placer `lapapeterie_essentials-1.0.0.jar` dans le dossier `mods/` **du serveur**.
+2. Placer `lapapeterie_essentials-1.0.1.jar` dans le dossier `mods/` **du serveur**.
    Les joueurs **n'ont pas besoin** de l'installer (mod 100 % serveur). Il fonctionne aussi en solo.
 3. Lancer le serveur une première fois : les fichiers de configuration sont créés dans `config/lapapeterie_essentials/`.
+
+**Fabric**
+
+1. Installer **Fabric Loader** (0.15 ou plus) pour Minecraft 1.20.1, avec **[Fabric API](https://modrinth.com/mod/fabric-api)** et **[Forge Config API Port](https://modrinth.com/mod/forge-config-api-port)** (8.x).
+2. Placer `lapapeterie_essentials-fabric-1.0.1.jar` dans le dossier `mods/` **du serveur**. Comme sur Forge, les joueurs n'ont pas besoin de l'installer.
+3. Mêmes commandes, mêmes rôles, mêmes fichiers (`config/lapapeterie_essentials/`, données par monde) que la version Forge.
 
 ## 🎮 Prise en main
 
@@ -268,15 +277,17 @@ Principaux réglages de `config.toml` :
 - Données par monde dans `<monde>/lapapeterie_essentials/` : `joueurs/<uuid>.json` (homes, surnom, mails, mute, prison...), `warps.json`, `prisons.json`, `spawn.json`, `roles_joueurs.json`.
 - Les bannissements utilisent la **liste de bannis vanilla** (`banned-players.json`), avec date d'expiration pour `/tempban`.
 - Le vanish est géré côté serveur : retrait de la liste Tab et de l'entité chez les joueurs qui n'ont pas `essentials.vanish.see`.
-- Inspiré d'[EssentialsX](https://github.com/EssentialsX/Essentials) (plugin Bukkit/Spigot) ; code entièrement réécrit pour Forge. Voir les [crédits](#-crédits-et-licence).
+- **Forge et Fabric** partagent le même code (`src/main/java`) : le sous-projet `fabric/` le compile en remplaçant seulement le point d'entrée, les événements et l'enregistrement des commandes ; les événements absents de la Fabric API (commandes bloquées, `/tp` pour `/back`, surnoms, liste Tab, vanish) passent par des mixins.
+- Inspiré d'[EssentialsX](https://github.com/EssentialsX/Essentials) (plugin Bukkit/Spigot) ; code entièrement réécrit pour Forge et Fabric. Voir les [crédits](#-crédits-et-licence).
 
 ## 🛠️ Compiler depuis les sources
 
 Prérequis : un JDK 17 ou plus récent (Gradle télécharge automatiquement un JDK 17 si besoin).
 
 ```bash
-./gradlew build       # → build/libs/lapapeterie_essentials-1.0.0.jar
-./gradlew runServer   # lancer un serveur de test
+./gradlew build             # Forge  → build/libs/lapapeterie_essentials-1.0.1.jar
+./gradlew -p fabric build   # Fabric → fabric/build/libs/lapapeterie_essentials-fabric-1.0.1.jar
+./gradlew runServer         # lancer un serveur de test (Forge)
 ```
 
 ## 🧩 La suite La Papeterie

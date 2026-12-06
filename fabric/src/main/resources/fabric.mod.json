@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "id": "${mod_id}",
+  "version": "${version}",
+  "name": "La Papeterie - EssentialsX",
+  "description": "Les commandes essentielles d'EssentialsX pour Fabric : téléportation, homes, warps, tpa, outils joueurs/admin, messages privés, mails, modération, prison, vanish... avec un système de rôles et de permissions : aucune commande n'est accessible sans permission.",
+  "authors": ["Yahiito"],
+  "contributors": ["Adapté du plugin EssentialsX (https://essentialsx.net) : merci à l'équipe EssentialsX, à ses contributeurs et aux auteurs du plugin Essentials d'origine. Mod non affilié à EssentialsX."],
+  "contact": {
+    "sources": "https://github.com/Yahiito/LaPapeterie-EssentialsX",
+    "issues": "https://github.com/Yahiito/LaPapeterie-EssentialsX/issues"
+  },
+  "license": "All-Rights-Reserved",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["fr.lapapeterie.essentials.LaPapeterieEssentials"]
+  },
+  "mixins": ["lapapeterie_essentials.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.15.0",
+    "fabric-api": "*",
+    "forgeconfigapiport": ">=8.0.0",
+    "minecraft": "~1.20.1",
+    "java": ">=17"
+  },
+  "custom": {
+    "loom:injected_interfaces": {
+      "net/minecraft/class_3222": ["fr/lapapeterie/essentials/fabric/EssPlayer"]
+    }
+  }
+}

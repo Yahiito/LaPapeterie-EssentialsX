@@ -1,0 +1,46 @@
+plugins {
+    id 'fabric-loom' version '1.7-SNAPSHOT'
+}
+
+// Même identifiant et même version que le jar Forge (lus dans ../gradle.properties).
+def forgeProps = new Properties()
+file('../gradle.properties').withInputStream { forgeProps.load(it) }
+def modId = forgeProps.mod_id
+version = forgeProps.mod_version
+group = forgeProps.mod_group_id
+base { archivesName = "${modId}-fabric" }
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(17)
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
+
+repositories {
+    maven { url = 'https://raw.githubusercontent.com/Fuzss/modresources/main/maven/' }
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${minecraft_version}"
+    mappings loom.officialMojangMappings()
+    modImplementation "net.fabricmc:fabric-loader:${loader_version}"
+    modImplementation "net.fabricmc.fabric-api:fabric-api:${fabric_api_version}"
+    // ForgeConfigSpec sur Fabric : config.toml identique à la version Forge.
+    modApi "fuzs.forgeconfigapiport:forgeconfigapiport-fabric:${forgeconfigapiport_version}"
+}
+
+// Code commun aux deux loaders : les sources Forge, sauf les classes qui dépendent du loader
+// (remplacées par leur version Fabric dans src/main/java).
+def sharedSrc = layout.buildDirectory.dir('shared-src')
+def syncShared = tasks.register('syncSharedSources', Sync) {
+    from('../src/main/java') {
+        exclude 'fr/lapapeterie/essentials/LaPapeterieEssentials.java'
+        exclude 'fr/lapapeterie/essentials/event/ServerEvents.java'
+        exclude 'fr/lapapeterie/essentials/command/CommandRegistry.java'
+    }
+    into sharedSrc
+}
+sourceSets.main.java.srcDir(syncShared)
+
+processResources {
+    def props = [version: version, mod_id: modId]
+    inputs.properties props
+    filesMatching('fabric.mod.json') { expand props }
+}
