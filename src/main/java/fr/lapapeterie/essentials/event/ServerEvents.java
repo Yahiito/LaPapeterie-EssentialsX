@@ -189,6 +189,12 @@ public class ServerEvents {
         }
     }
 
+    /** /tp et /teleport vanilla : enregistre la position de départ pour /back. */
+    @SubscribeEvent
+    public void onTeleportCommand(net.minecraftforge.event.entity.EntityTeleportEvent.TeleportCommand event) {
+        if (event.getEntity() instanceof ServerPlayer p) DataStore.get(p.getUUID()).dernierePosition = Loc.of(p);
+    }
+
     @SubscribeEvent
     public void onRespawn(PlayerEvent.PlayerRespawnEvent event) {
         if (!(event.getEntity() instanceof ServerPlayer p) || event.isEndConquered()) return;

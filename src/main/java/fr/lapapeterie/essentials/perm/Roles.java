@@ -308,7 +308,7 @@ public final class Roles {
                 "essentials.kick", "essentials.mute", "essentials.unmute", "essentials.tempban", "essentials.ban",
                 "essentials.unban", "essentials.jail", "essentials.unjail", "essentials.jails", "essentials.freeze",
                 "essentials.socialspy", "essentials.vanish", "essentials.vanish.see", "essentials.invsee",
-                "essentials.tp", "essentials.tphere", "essentials.helpop.receive", "essentials.near",
+                "minecraft.command.tp", "minecraft.command.teleport", "essentials.tphere", "essentials.helpop.receive", "essentials.near",
                 "essentials.seen.ip", "essentials.back.ondeath", "essentials.teleport.cooldown.bypass",
                 "essentials.teleport.timer.bypass", "essentials.kick.exempt", "essentials.mute.exempt",
                 "essentials.ban.exempt", "essentials.afk.kickexempt", "essentials.notify"));

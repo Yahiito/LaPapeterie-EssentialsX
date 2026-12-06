@@ -37,7 +37,7 @@
 - Tout se gère en jeu avec `/role` ou dans `roles.json`, **sans redémarrage**.
 
 ### 🧭 Téléportation
-Homes multiples (nombre max réglable par rôle), warps, spawn, `/back` (y compris après la mort), demandes `/tpa` et `/tpahere` avec boutons **[Accepter] [Refuser]** cliquables, `/tptoggle`, téléportation admin, `/tpall`, `/rtp` aléatoire, `/top`. **Délai** de téléportation (annulé si le joueur bouge) et **temps de recharge** configurables.
+Homes multiples (nombre max réglable par rôle), warps, spawn, `/back` (y compris après la mort et après un `/tp` vanilla), demandes `/tpa` et `/tpahere` avec boutons **[Accepter] [Refuser]** cliquables, `/tptoggle`, téléportation admin, `/tpall`, `/rtp` aléatoire, `/top`. **Délai** de téléportation (annulé si le joueur bouge) et **temps de recharge** configurables.
 
 ### 🛠️ Joueur / admin
 Soin, nourriture, vol, mode dieu, modes de jeu (`/gmc`, `/gms`...), vitesse, **vanish**, `/invsee` (inventaire en direct), coffre de l'End, établi portable, réparation, chapeau, `/near`, `/seen`, `/list`, jour / nuit / soleil / orage.
@@ -73,7 +73,7 @@ Les rôles sont définis dans `config/lapapeterie_essentials/roles.json`. Quatre
 | `default` | 0 | — | Vide : s'applique à **tous** les joueurs. |
 | `joueur` | 10 | — | Homes (3), spawn, warps, `/back`, `/tpa`, messages, mails, AFK, `/ignore`, MOTD, règlement, `/list`, `/seen`. |
 | `vip` | 20 | `[VIP]` | `joueur` + 10 homes, `/hat`, `/workbench`, `/enderchest`, `/nick`, couleurs dans le chat, `/rtp`, `/top`. |
-| `moderateur` | 50 | `[Modo]` | `vip` + kick, mute, ban, tempban, prison, freeze, vanish, invsee, `/tp`, SocialSpy, notifications de modération. |
+| `moderateur` | 50 | `[Modo]` | `vip` + kick, mute, ban, tempban, prison, freeze, vanish, invsee, `/tp` vanilla, SocialSpy, notifications de modération. |
 | `admin` | 100 | `[Admin]` | `*` (tout). |
 
 ### Règles
@@ -98,7 +98,6 @@ Les rôles sont définis dans `config/lapapeterie_essentials/roles.json`. Quatre
 | `essentials.teleport.timer.bypass` | Pas de délai de téléportation. |
 | `essentials.teleport.cooldown.bypass` | Pas de temps de recharge. |
 | `essentials.tptoggle.override` | Envoyer un `/tpa` même à un joueur qui les refuse. |
-| `essentials.tppos` | `/tp <x> <y> <z>`. |
 | `essentials.repair.all` | `/repair all`. |
 | `essentials.invsee.modify` | Modifier l'inventaire vu avec `/invsee`. |
 | `essentials.enderchest.modify` | Modifier le coffre de l'End d'un autre joueur. |
@@ -135,7 +134,7 @@ Les rôles sont définis dans `config/lapapeterie_essentials/roles.json`. Quatre
 | `/tpaccept` / `/tpdeny` | `tpyes` / `tpno` | Accepte / refuse la dernière demande. |
 | `/tpacancel` | | Annule vos demandes envoyées. |
 | `/tptoggle` | | Refuse / accepte les demandes. |
-| `/tp <joueur> [cible]`, `/tp <x> <y> <z>` | `tpo` | Téléportation admin (remplace `/tp` vanilla). |
+| `/tp`, `/teleport` | — | Commandes vanilla (non remplacées), ouvertes aux rôles par `minecraft.command.tp` / `minecraft.command.teleport` ; `/back` ramène au point de départ. |
 | `/tphere <joueur>` | `s`, `tpohere` | Amène un joueur à vous. |
 | `/tpall` | | Amène tout le monde à vous. |
 | `/rtp` | `tpr`, `randomtp`, `wild` | Téléportation aléatoire. |
@@ -265,7 +264,7 @@ Principaux réglages de `config.toml` :
 
 - **Mod serveur uniquement** : aucun objet, bloc ni paquet réseau personnalisé ; les clients vanilla ou moddés se connectent sans l'installer.
 - Les commandes sans permission sont **retirées de l'arbre de commandes envoyé au client** (Brigadier `requires`) : c'est le client qui affiche « Unknown or incomplete command ». L'arbre est renvoyé immédiatement quand les rôles d'un joueur changent.
-- Les commandes vanilla remplacées (`tp`, `gamemode`, `msg`/`tell`/`w`, `kick`, `ban`, `pardon`, `list`) sont retirées puis réenregistrées, en gardant leurs droits vanilla (tout le monde garde `/msg`, `/tell`, `/w` et `/list`) ; les autres commandes vanilla peuvent en plus être ouvertes par `minecraft.command.<nom>` (la console garde ses droits).
+- Les commandes vanilla remplacées (`gamemode`, `msg`/`tell`/`w`, `kick`, `ban`, `pardon`, `list`) sont retirées puis réenregistrées, en gardant leurs droits vanilla (tout le monde garde `/msg`, `/tell`, `/w` et `/list`) ; les autres commandes vanilla peuvent en plus être ouvertes par `minecraft.command.<nom>` (la console garde ses droits).
 - Données par monde dans `<monde>/lapapeterie_essentials/` : `joueurs/<uuid>.json` (homes, surnom, mails, mute, prison...), `warps.json`, `prisons.json`, `spawn.json`, `roles_joueurs.json`.
 - Les bannissements utilisent la **liste de bannis vanilla** (`banned-players.json`), avec date d'expiration pour `/tempban`.
 - Le vanish est géré côté serveur : retrait de la liste Tab et de l'entité chez les joueurs qui n'ont pas `essentials.vanish.see`.

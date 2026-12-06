@@ -17,7 +17,6 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.SharedSuggestionProvider;
-import net.minecraft.commands.arguments.coordinates.Vec3Argument;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.ClickEvent;
 import net.minecraft.network.chat.Component;
@@ -28,7 +27,6 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.Heightmap;
-import net.minecraft.world.phys.Vec3;
 
 import java.util.Locale;
 import java.util.Map;
@@ -144,32 +142,7 @@ public final class TeleportCommands {
             return 1;
         }));
 
-        // ------------------------------------------------------------ tp admin
-        Cmd.register(d, "tp", b -> b
-                .then(Cmd.playerArg("joueur")
-                        .executes(ctx -> {
-                            ServerPlayer p = Cmd.self(ctx);
-                            ServerPlayer target = Cmd.player(ctx, "joueur");
-                            Teleports.now(p, Loc.of(target));
-                            Messages.send(p, "tp_vers", Messages.name(target));
-                            return 1;
-                        })
-                        .then(Cmd.playerArg("cible").requires(s -> Perms.has(s, "essentials.tp.others"))
-                                .executes(ctx -> {
-                                    ServerPlayer who = Cmd.player(ctx, "joueur");
-                                    ServerPlayer target = Cmd.player(ctx, "cible");
-                                    Teleports.now(who, Loc.of(target));
-                                    Messages.send(ctx.getSource(), "tp_autre", Messages.name(who), Messages.name(target));
-                                    return 1;
-                                })))
-                .then(Commands.argument("position", Vec3Argument.vec3()).requires(s -> Perms.has(s, "essentials.tppos"))
-                        .executes(ctx -> {
-                            ServerPlayer p = Cmd.self(ctx);
-                            Vec3 v = Vec3Argument.getVec3(ctx, "position");
-                            Teleports.now(p, new Loc(p.level().dimension().location().toString(), v.x, v.y, v.z, p.getYRot(), p.getXRot()));
-                            Messages.send(p, "tp_position", (int) v.x, (int) v.y, (int) v.z);
-                            return 1;
-                        })), "tpo");
+        // /tp et /teleport : commandes vanilla ; le /back est enregistré par ServerEvents.onTeleportCommand.
 
         Cmd.register(d, "tphere", b -> b.then(Cmd.playerArg("joueur").executes(ctx -> {
             ServerPlayer p = Cmd.self(ctx);

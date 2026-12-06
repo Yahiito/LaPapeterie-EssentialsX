@@ -54,9 +54,6 @@ public final class Messages {
         def("tp_annule_mouvement", "&cTéléportation annulée : vous avez bougé.");
         def("tp_effectuee", "&6Téléportation effectuée.");
         def("tp_destination_invalide", "&cDestination introuvable (le monde n'existe plus ?).");
-        def("tp_vers", "&6Téléporté vers &f{0}&6.");
-        def("tp_autre", "&6{0}&6 a été téléporté vers &f{1}&6.");
-        def("tp_position", "&6Téléporté en &f{0} {1} {2}&6.");
         def("tphere_ok", "&f{0}&6 a été téléporté jusqu'à vous.");
         def("tpall_recu", "&6Vous avez été téléporté vers &f{0}&6.");
         def("tpall_ok", "&f{0}&6 joueur(s) téléporté(s) jusqu'à vous.");
