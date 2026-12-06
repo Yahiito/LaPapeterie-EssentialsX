@@ -40,13 +40,13 @@
 Homes multiples (nombre max réglable par rôle), warps, spawn, `/back` (y compris après la mort et après un `/tp` vanilla), demandes `/tpa` et `/tpahere` avec boutons **[Accepter] [Refuser]** cliquables, `/tptoggle`, téléportation admin, `/tpall`, `/rtp` aléatoire, `/top`. **Délai** de téléportation (annulé si le joueur bouge) et **temps de recharge** configurables.
 
 ### 🛠️ Joueur / admin
-Soin, nourriture, vol, mode dieu, modes de jeu (`/gmc`, `/gms`...), vitesse, **vanish**, `/invsee` (inventaire en direct), coffre de l'End, établi portable, réparation, chapeau, `/near`, `/seen`, `/list`, jour / nuit / soleil / orage.
+Soin, nourriture, vol, mode dieu, modes de jeu (`/gmc`, `/gms`...), vitesse, **vanish**, `/invsee` (inventaire en direct), coffre de l'End, établi portable, réparation, chapeau, `/more` (pile complète), `/suicide`, `/near`, `/seen`, `/list`, jour / nuit / soleil / orage.
 
 ### 💬 Chat
-Format du chat avec le préfixe du rôle, **messages privés** et `/r`, **mails** hors ligne, `/broadcast`, **surnoms** colorés, AFK manuel et automatique, `/ignore`, MOTD, règlement, `/helpop`, SocialSpy.
+Format du chat avec le préfixe du rôle, **messages privés** et `/r`, **mails** hors ligne, `/broadcast`, **surnoms** colorés (et `/realname`), AFK manuel et automatique, `/ignore`, MOTD, règlement, `/helpop`, SocialSpy.
 
 ### 🚨 Modération
-Expulsion, **bannissement définitif ou temporaire** (liste de bannis vanilla), **mute** temporaire, **prisons** (commandes bloquées, impossible de s'enfuir, libération automatique), **gel** d'un joueur, journal de modération pour l'équipe.
+Expulsion (y compris `/kickall`), **bannissement définitif ou temporaire** (liste de bannis vanilla), **mute** temporaire, **prisons** (commandes bloquées, impossible de s'enfuir, libération automatique), **gel** d'un joueur, journal de modération pour l'équipe.
 
 ## 📦 Installation
 
@@ -300,6 +300,7 @@ La Papeterie est une suite de mods développée par **Bready**, en collaboration
 | [La Papeterie - NoCraft](https://github.com/Yahiito/LaPapeterie-NoCraft) | Yahiito | Désactivation des recettes de craft en jeu, par recette ou par mod. |
 | [La Papeterie - PersoManager](https://github.com/Bready214/LaPapeterie-PersoManager) | Bready | Création et personnalisation du personnage (taille, carrure, tête, couleur, nom RP). |
 | [La Papeterie - Qualité](https://github.com/Yahiito/LaPapeterie-Qualite) | Yahiito | Un seul écran pour choisir la qualité des textures de chaque mod, de 16x16 à 512x512. |
+| [La Papeterie - Temps](https://github.com/Yahiito/LaPapeterie-Temps) | Yahiito | Durée des journées réglable, soleil qui se couche plus tard l'été, calendrier du monde commun aux mods. |
 | [La Papeterie - Véhicules](https://github.com/Yahiito/LaPapeterie-Vehicules) | Yahiito | Addon Immersive Vehicles : stations-service, radars, avis de contravention, cartes grises. |
 | [La Papeterie - WorldGuard](https://github.com/Yahiito/LaPapeterie-WorldGuard) | Yahiito | Régions protégées avec flags, membres et règles pour chaque mod installé. |
 
